@@ -1,0 +1,235 @@
+[
+  {
+    "group": "前置與土木",
+    "trades": [
+      {
+        "name": "拆除／整地",
+        "enter": "過戶後、設計進行中即可",
+        "discuss": ["保留物", "廢棄物出路", "鄰房防護", "地下管線"],
+        "interfaces": ["測量", "擋土"],
+        "interior": false
+      },
+      {
+        "name": "測量放樣",
+        "enter": "開工前",
+        "discuss": ["基準點", "建築線", "高程", "與鑑界差異"],
+        "interfaces": ["營造", "建築師"],
+        "interior": false
+      },
+      {
+        "name": "擋土／連續壁",
+        "enter": "雜項執照後、開挖前",
+        "discuss": ["開挖深度", "支撐型式", "鄰房監測", "止水"],
+        "interfaces": ["土方", "基礎", "監測"],
+        "interior": false
+      },
+      {
+        "name": "土方開挖",
+        "enter": "擋土完成一段後",
+        "discuss": ["出土動線", "棄土場", "雨季排水", "超挖"],
+        "interfaces": ["擋土", "基礎"],
+        "interior": false
+      },
+      {
+        "name": "基礎工程",
+        "enter": "開挖至設計高程",
+        "discuss": ["基礎型式", "底板防水", "電梯基坑", "接地"],
+        "interfaces": ["結構", "防水", "水電"],
+        "interior": true
+      }
+    ]
+  },
+  {
+    "group": "結構體",
+    "trades": [
+      {
+        "name": "鋼筋",
+        "enter": "基礎開始至頂版",
+        "discuss": ["預留孔", "植筋", "開口補強", "水電套管"],
+        "interfaces": ["模板", "水電", "結構技師"],
+        "interior": true
+      },
+      {
+        "name": "模板",
+        "enter": "與鋼筋交替",
+        "discuss": ["梁深", "樓板厚度", "降板", "收邊"],
+        "interfaces": ["鋼筋", "混凝土", "室內"],
+        "interior": true
+      },
+      {
+        "name": "混凝土",
+        "enter": "各層澆置",
+        "discuss": ["配比", "養護", "施工縫", "泵送動線"],
+        "interfaces": ["鋼筋", "模板"],
+        "interior": false
+      },
+      {
+        "name": "鷹架",
+        "enter": "地上結構至外牆完成",
+        "discuss": ["通道", "外牆施工介面", "拆除時機"],
+        "interfaces": ["結構", "外牆", "鋁窗"],
+        "interior": false
+      }
+    ]
+  },
+  {
+    "group": "外殼與防水",
+    "trades": [
+      {
+        "name": "砌磚／隔間",
+        "enter": "結構完成後（或並進）",
+        "discuss": ["隔間位置", "門窗開口", "管槽", "牆厚隔音"],
+        "interfaces": ["水電", "木作", "室內"],
+        "interior": true
+      },
+      {
+        "name": "防水",
+        "enter": "底板、浴室、屋頂、外牆",
+        "discuss": ["濕區範圍", "翻邊高度", "套管收頭", "試水"],
+        "interfaces": ["泥作", "水電", "鋁窗"],
+        "interior": true
+      },
+      {
+        "name": "鋁窗／帷幕",
+        "enter": "結構完成、開口核對後",
+        "discuss": ["氣密", "開啟方式", "窗台", "玻璃規格", "安裝順序"],
+        "interfaces": ["外牆", "防水", "室內"],
+        "interior": true
+      },
+      {
+        "name": "外牆塗裝／石材／磁磚",
+        "enter": "窗框安裝前後視工法",
+        "discuss": ["分縫", "防水層", "色樣", "鷹架拆除"],
+        "interfaces": ["鋁窗", "防水", "建築師"],
+        "interior": false
+      },
+      {
+        "name": "鐵工／金屬",
+        "enter": "結構中預埋至裝修",
+        "discuss": ["欄杆", "鋼構雨遮", "預埋件", "門框"],
+        "interfaces": ["結構", "室內", "鋁窗"],
+        "interior": true
+      }
+    ]
+  },
+  {
+    "group": "機電設備",
+    "trades": [
+      {
+        "name": "水電",
+        "enter": "結構預埋起至竣工",
+        "discuss": ["點位凍結", "管徑", "電箱", "熱水", "接地", "弱電橋架"],
+        "interfaces": ["消防", "空調", "室內", "結構"],
+        "interior": true
+      },
+      {
+        "name": "消防",
+        "enter": "結構中至會勘前",
+        "discuss": ["撒水", "偵煙", "室內消防栓", "排煙", "避難動線"],
+        "interfaces": ["水電", "天花", "建築師"],
+        "interior": true
+      },
+      {
+        "name": "空調",
+        "enter": "機房確認後至裝修",
+        "discuss": ["室外機位", "冷凝排水", "室內機與天花衝突", "新風"],
+        "interfaces": ["水電", "天花", "室內"],
+        "interior": true
+      },
+      {
+        "name": "弱電／智能化",
+        "enter": "配管階段",
+        "discuss": ["網路", "對講", "監控", "智慧照明", "集線箱"],
+        "interfaces": ["水電", "室內"],
+        "interior": true
+      },
+      {
+        "name": "電梯",
+        "enter": "井道完成後",
+        "discuss": ["井道尺寸", "機房或無機械室", "門開口", "電源"],
+        "interfaces": ["結構", "水電", "室內"],
+        "interior": true
+      }
+    ]
+  },
+  {
+    "group": "室內裝修",
+    "trades": [
+      {
+        "name": "泥作／粉光",
+        "enter": "砌磚後",
+        "discuss": ["地坪厚度", "牆面平整", "降板", "坡度"],
+        "interfaces": ["防水", "磁磚", "室內"],
+        "interior": true
+      },
+      {
+        "name": "磁磚／石材",
+        "enter": "防水試水後",
+        "discuss": ["鋪法", "收邊", "門檻", "濕區"],
+        "interfaces": ["泥作", "防水", "廚具衛浴"],
+        "interior": true
+      },
+      {
+        "name": "木作",
+        "enter": "粉光完成、點位確認後",
+        "discuss": ["櫃體", "門套", "隱藏式檢修", "與機電衝突"],
+        "interfaces": ["水電", "天花", "室內"],
+        "interior": true
+      },
+      {
+        "name": "天花板",
+        "enter": "管線完成後",
+        "discuss": ["淨高", "燈槽", "檢修孔", "撒水與風口"],
+        "interfaces": ["空調", "消防", "照明", "木作"],
+        "interior": true
+      },
+      {
+        "name": "油漆",
+        "enter": "基面完成後",
+        "discuss": ["色樣", "漆種", "批土次數", "保護"],
+        "interfaces": ["木作", "天花", "泥作"],
+        "interior": true
+      },
+      {
+        "name": "地板",
+        "enter": "油漆中後期",
+        "discuss": ["基材", "伸縮縫", "踢腳", "地坪含水"],
+        "interfaces": ["泥作", "木作"],
+        "interior": true
+      },
+      {
+        "name": "廚具衛浴",
+        "enter": "點位凍結後訂製，裝修後期安裝",
+        "discuss": ["設備尺寸", "給排水", "排氣", "石材台面", "保固"],
+        "interfaces": ["水電", "磁磚", "室內"],
+        "interior": true
+      },
+      {
+        "name": "門扇五金",
+        "enter": "裝修後期",
+        "discuss": ["防火門", "鎖具", "自動關門", "無障礙"],
+        "interfaces": ["木作", "鐵工", "消防"],
+        "interior": true
+      }
+    ]
+  },
+  {
+    "group": "收尾與法定",
+    "trades": [
+      {
+        "name": "景觀",
+        "enter": "外牆完成後",
+        "discuss": ["排水", "喬木載重", "照明", "灌溉"],
+        "interfaces": ["土木", "水電"],
+        "interior": false
+      },
+      {
+        "name": "清潔與點交",
+        "enter": "竣工前",
+        "discuss": ["保護拆除", "缺點表", "保固文件", "鑰匙設備移交"],
+        "interfaces": ["全工班"],
+        "interior": true
+      }
+    ]
+  }
+]

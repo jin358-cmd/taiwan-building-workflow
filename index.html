@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新建建築工作流程</title>
+  <meta name="description" content="台灣自地自建／小集合住宅：從土地開發取得、建築師規劃送建照、室內設計師協作，到各工班施工討論與 24 個月期程。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="mast">
+      <div>
+        <h1>新建建築工作流程</h1>
+        <p class="lede">土地開發取得 → 建築師規劃送建照 → 室內設計師並行檢討 → 各工班施工討論。基準 24 個月，台灣 RC 透天／小集合。</p>
+      </div>
+      <div class="stamp">I5 送照前強制會簽</div>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><b id="stat-done">0/33</b><span>關卡完成</span></div>
+      <div class="stat"><b>24 月</b><span>基準總工期</span></div>
+      <div class="stat"><b id="stat-conflict">0/10</b><span>送照前衝突通過</span></div>
+      <div class="stat"><b>7</b><span>工班協調會</span></div>
+    </div>
+
+    <div class="next">
+      <small>目前下一步</small>
+      <strong id="next-label">讀取中…</strong>
+    </div>
+
+    <div class="bar" aria-hidden="true"><i class="land"></i><i class="permit"></i><i class="build"></i></div>
+    <div class="bar-cap">工期配置：土地 5 月 · 送照 7 月 · 施工 12 月（室內與送照重疊）</div>
+
+    <nav class="tabs" aria-label="章節">
+      <button data-tab="overview" aria-current="page">總覽</button>
+      <button data-tab="execute">專案執行</button>
+      <button data-tab="land">土地開發</button>
+      <button data-tab="architect">規劃送照</button>
+      <button data-tab="interior">室內協作</button>
+      <button data-tab="trades">工班討論</button>
+      <button data-tab="schedule">施工期程</button>
+    </nav>
+
+    <main>
+      <section id="overview" class="panel active"></section>
+      <section id="execute" class="panel"></section>
+      <section id="land" class="panel"></section>
+      <section id="architect" class="panel"></section>
+      <section id="interior" class="panel"></section>
+      <section id="trades" class="panel"></section>
+      <section id="schedule" class="panel"></section>
+    </main>
+
+    <footer>
+      實務期程模型，非法規全文。實際依基地、都審、開挖深度與發包模式調整。資料來源：本專案 data/ 目錄。
+    </footer>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
