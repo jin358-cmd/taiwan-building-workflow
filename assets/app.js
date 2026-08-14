@@ -255,6 +255,39 @@ function renderMeeting(m) {
   `;
 }
 
+function renderVendors(data) {
+  const months = 24;
+  const rows = data.vendors
+    .map((v) => {
+      const start = v.months[0];
+      const end = v.months[1];
+      const left = ((start - 1) / months) * 100;
+      const width = ((end - start + 1) / months) * 100;
+      const opt = v.optional ? '<span class="tag">視基地</span>' : "";
+      const need = v.interior ? '<span class="tag need">室內會簽</span>' : "";
+      return `
+        <article class="vendor${v.optional ? " opt" : ""}" id="${v.id}">
+          <div class="seq">${String(v.seq).padStart(2, "0")}</div>
+          <div>
+            <h3 class="who">${escapeHtml(v.name)} ${opt} ${need}</h3>
+            <p class="when">${escapeHtml(v.stage)} · ${escapeHtml(v.when)} · 第 ${start}–${end} 月</p>
+            <div class="vbar" title="第 ${start}–${end} 月"><span style="left:${left}%;width:${width}%"></span></div>
+            <div class="bits">
+              <div><b>工作範圍</b>　${escapeHtml(v.scope.join("、"))}</div>
+              <div><b>交接對象</b>　${escapeHtml(v.handoff.join("、"))}</div>
+            </div>
+          </div>
+        </article>`;
+    })
+    .join("");
+  return `
+    <h2>${escapeHtml(data.title)}</h2>
+    <p>${escapeHtml(data.note)}</p>
+    <p>共 ${data.vendors.length} 家，由土地開發編到點交。標示「視基地」者非每案必發包。</p>
+    <div class="vlist">${rows}</div>
+  `;
+}
+
 function renderTrades(groups) {
   return `
     <h2>各工班工種廠商施工討論</h2>
@@ -345,16 +378,18 @@ function refreshStats(gateData, conflictData) {
 }
 
 async function main() {
-  const [workflow, gates, conflicts, meetings, trades, schedule] = await Promise.all([
+  const [workflow, gates, conflicts, meetings, trades, schedule, vendors] = await Promise.all([
     loadJSON("data/workflow.json"),
     loadJSON("data/關卡清單.json"),
     loadJSON("data/衝突檢討表.json"),
     loadJSON("data/會議議程.json"),
     loadJSON("data/工種廠商.json"),
     loadCSV("data/施工期程表.csv"),
+    loadJSON("data/協作廠商.json"),
   ]);
 
   $("#overview").innerHTML = renderOverview(workflow);
+  $("#vendors").innerHTML = renderVendors(vendors);
   $("#land").innerHTML = renderPhase(workflow.phases.find((p) => p.id === "land"));
   $("#architect").innerHTML = renderPhase(workflow.phases.find((p) => p.id === "architect"));
   $("#interior").innerHTML = renderPhase(workflow.phases.find((p) => p.id === "interior"));
@@ -409,7 +444,7 @@ async function main() {
   });
 
   const hash = location.hash.replace("#", "");
-  if (["overview", "execute", "land", "architect", "interior", "trades", "schedule"].includes(hash)) {
+  if (["overview", "vendors", "execute", "land", "architect", "interior", "trades", "schedule"].includes(hash)) {
     showTab(hash);
   }
 }

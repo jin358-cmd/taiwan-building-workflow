@@ -231,6 +231,189 @@ button.ghost {
   padding: 0.3rem 0.65rem;
   cursor: pointer;
 }
+button.ghost.on {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.field input, .field select {
+  font: inherit;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  padding: 0.28rem 0.45rem;
+}
+
+.st {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--line);
+}
+.st.pending { color: var(--muted); }
+.st.doing { color: var(--accent); border-color: var(--accent); }
+.st.done { color: var(--ok); border-color: var(--ok); }
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  align-items: start;
+  margin: 0.8rem 0 1.5rem;
+}
+.col {
+  background: var(--fill);
+  border: 1px solid var(--line);
+  min-height: 12rem;
+  padding: 0.55rem;
+}
+.col h3 {
+  margin: 0 0 0.55rem;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+}
+.col.over { outline: 1px solid var(--accent); }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.65rem;
+  margin: 0 0 0.45rem;
+  cursor: grab;
+}
+.card:active { cursor: grabbing; }
+.card small { display: block; color: var(--muted); font-size: 0.78rem; }
+
+.gc { overflow-x: auto; margin: 0.8rem 0 1.5rem; border: 1px solid var(--line); background: var(--card); }
+.gc-row, .gc-head {
+  display: grid;
+  grid-template-columns: 13rem 1fr;
+  min-width: 980px;
+}
+.gc-head { background: var(--fill); font-size: 0.72rem; color: var(--muted); }
+.gc-name, .gc-label {
+  padding: 0.4rem 0.55rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.82rem;
+}
+.gc-months {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  min-height: 1.7rem;
+}
+.gc-months i {
+  border-right: 1px solid var(--line);
+  font-style: normal;
+  text-align: center;
+  font-size: 0.68rem;
+  padding: 0.25rem 0;
+  color: var(--muted);
+}
+.gc-track { position: relative; }
+.gc-bar {
+  position: absolute;
+  top: 0.35rem;
+  height: 0.85rem;
+  cursor: pointer;
+}
+.gc-bar.pending { background: #9aa3a8; }
+.gc-bar.doing { background: var(--accent); }
+.gc-bar.done { background: var(--ok); }
+.gc-today {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cal-nav { display: flex; align-items: center; gap: 0.6rem; margin: 0.6rem 0; }
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.cal .hd, .cal .cell {
+  min-height: 6.2rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 0.3rem;
+  font-size: 0.78rem;
+}
+.cal .hd {
+  min-height: 0;
+  background: var(--fill);
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.75rem;
+}
+.cal .cell.out { color: var(--muted); background: var(--fill); }
+.cal .cell.today { outline: 1px solid var(--accent); outline-offset: -1px; }
+.cal .num { display: block; font-variant-numeric: tabular-nums; margin-bottom: 0.2rem; }
+.chip {
+  display: block;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  margin: 0 0 0.2rem;
+  padding: 0.1rem 0.25rem;
+  background: var(--fill);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chip.doing { background: #f0d9d2; }
+.chip.done { background: #d7e4db; }
+
+.vlist { margin: 1rem 0 2rem; }
+.vendor {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  gap: 0.8rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.vendor .seq {
+  font-family: "Noto Serif TC", serif;
+  font-size: 1.15rem;
+  color: var(--accent);
+}
+.vendor .who { margin: 0 0 0.2rem; font-size: 1.05rem; }
+.vendor .when { margin: 0 0 0.45rem; font-size: 0.85rem; }
+.vendor .bits { font-size: 0.85rem; color: var(--muted); }
+.vendor .bits b { color: var(--ink); font-weight: 600; }
+.vbar {
+  position: relative;
+  height: 8px;
+  background: var(--fill);
+  margin: 0.45rem 0 0.35rem;
+}
+.vbar span {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: #3d5a73;
+}
+.vendor.opt .seq { color: var(--muted); }
+
+@media (max-width: 760px) {
+  .vendor { grid-template-columns: 2.4rem 1fr; }
+}
 
 footer {
   margin-top: 3rem;
